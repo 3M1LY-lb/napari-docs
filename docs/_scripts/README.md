@@ -54,6 +54,8 @@ make prefetch-notebooks  # image for open_images.md
 
 - The Makefile targets `prefetch-gallery` and `prefetch-notebooks` run the
   scripts for the builds that execute content. `make prefetch` runs both.
+- `prep_docs.py` does not run them, so the `slim` and `slimfast` builds
+  do not download this data.
 - The nilearn data goes to `NILEARN_DATA`, which the Makefile sets to a
   directory in the OS cache. The image goes to the default pooch cache.
 
