@@ -187,12 +187,12 @@ slimgallery-%:
 
 # a target for slimgallery-%
 # runs slimgallery with a single example
-build-specific-example: clean clean-gallery prep-stubs
+build-specific-example: clean clean-gallery prefetch-gallery prep-stubs
 	sphinx-build -M html docs/ docs/_build -WT --keep-going -D sphinx_gallery_conf.filename_pattern=$(EXAMPLE_NAME)".py" $(GALLERY_OPTS) -j auto $(SPHINXOPTS)
 
 # a target for slimgallery-live-%
 # runs slimgallery-live with a single example
-build-specific-example-live: clean clean-gallery prep-stubs
+build-specific-example-live: clean clean-gallery prefetch-gallery prep-stubs
 	sphinx-autobuild -M html docs/ docs/_build -T --keep-going -D sphinx_gallery_conf.filename_pattern=$(EXAMPLE_NAME)".py" $(GALLERY_OPTS) $(LIVE_IGNORE_OPTS) --ignore $(docs_dir)/sg_execution_times.rst --watch $(docs_dir)/$(GALLERY_PATH)/$(EXAMPLE_NAME)".py" $(LIVE_SERVE_OPTS) -j auto $(SPHINXOPTS)
 
 linkcheck-files: prep-docs
