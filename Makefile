@@ -21,6 +21,14 @@ docs_dir := $(current_dir)docs
 export NAPARI_CONFIG :=
 export NAPARI_APPLICATION_IPY_INTERACTIVE := 0
 
+# Store the nilearn data in the OS cache. The cache step of the shared
+# build workflow saves the napari-* directories there.
+ifeq ($(OS),Windows_NT)
+export NILEARN_DATA ?= $(LOCALAPPDATA)/napari-docs-nilearn
+else
+export NILEARN_DATA ?= $(if $(XDG_CACHE_HOME),$(XDG_CACHE_HOME),$(HOME)/.cache)/napari-docs-nilearn
+endif
+
 # Targets that skip notebook execution
 slim slimfast slimfast-live slimgallery slimgallery-live build-specific-example build-specific-example-live linkcheck-files: export NB_EXECUTION_MODE := off
 
