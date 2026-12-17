@@ -37,6 +37,26 @@ python docs/_scripts/prep_docs.py --stubs  # Fast mode with stub content
 - Supports a `--stubs` mode for faster development builds
 - Manages the overall documentation preparation workflow
 
+### prefetch_gallery_data.py and prefetch_notebook_data.py
+
+**Purpose**: Download the remote data that the gallery examples and the
+executed notebooks use, before the build starts. A broken remote then fails
+the build at the start, not part-way through it.
+
+**Usage**:
+
+```bash
+make prefetch-gallery    # nilearn data for the gallery
+make prefetch-notebooks  # image for open_images.md
+```
+
+**Key Features**:
+
+- The Makefile targets `prefetch-gallery` and `prefetch-notebooks` run the
+  scripts for the builds that execute content. `make prefetch` runs both.
+- The nilearn data goes to `NILEARN_DATA`, which the Makefile sets to a
+  directory in the OS cache. The image goes to the default pooch cache.
+
 ### autogenerate_gui_images.py
 
 **Purpose**: Automatically captures screenshots of napari GUI components for
